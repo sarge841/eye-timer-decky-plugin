@@ -1,0 +1,19 @@
+{
+    "name": "Steam Deck Eye Timer",
+    "author": "Antigravity",
+    "version": "1.0.0",
+    "main": "main.py",
+    "flags": [],
+    "api_version": 1,
+    "publish": {
+        "tags": [
+            "timer",
+            "health",
+            "productivity",
+            "eyes",
+            "utility"
+        ],
+        "description": "A customizable eye rest timer that follows the 20-20-20 rule to keep your eyes healthy while gaming.",
+        "image": ""
+    }
+}
