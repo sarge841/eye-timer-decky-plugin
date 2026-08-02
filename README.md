@@ -84,15 +84,26 @@ pnpm run watch
 
 ## Deployment to Steam Deck
 
-Two deployment scripts are provided to make testing and iterative development seamless.
+Two deployment scripts are provided to make testing and iterative development seamless. Both support flags for specifying SSH config hosts, custom usernames, or direct IP addresses.
+
+### Options & Flags
+
+* `-h`, `--host HOST`: Specify an SSH host alias defined in `~/.ssh/config` (bypasses IP & default user requirements).
+* `-u`, `--user USER`: Specify SSH username to connect as (defaults to `deck`).
+* `-i`, `--ip IP`: Specify Steam Deck IP address.
 
 ### Full Deployment (Rebuild & Sync)
 
 If you have made edits to the React UI components (`src/`) or TypeScript code, compile them and sync the entire package:
 
 ```bash
-# Usage: ./deploy.sh [DECK_IP]
-# Example:
+# Using SSH host alias from ~/.ssh/config:
+./deploy.sh -h steamdeck
+
+# Using explicit user and IP:
+./deploy.sh -u myuser 192.168.1.120
+
+# Using positional IP argument (defaults to user 'deck'):
 ./deploy.sh 192.168.1.120
 ```
 
@@ -103,9 +114,11 @@ If you have made edits to the React UI components (`src/`) or TypeScript code, c
 If you have only edited the Python backend (`main.py`) or audio assets, you can skip the local Node compilation and immediately sync:
 
 ```bash
-# Usage: ./deploy_no_build.sh [DECK_IP]
-# Example:
-./deploy_no_build.sh 192.168.1.120
+# Using SSH host alias:
+./deploy_no_build.sh -h steamdeck
+
+# Using custom user and IP:
+./deploy_no_build.sh -u myuser 192.168.1.120
 ```
 
 ## Known Issues & Workarounds
